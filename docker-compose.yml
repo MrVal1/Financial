@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  suivi-pea:
+    build: .
+    container_name: suivi-pea
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      # Montage de la base de données SQLite : 
+      # On map le dossier ./data de l'hote (qui va contenir pea.db)
+      # vers /app/data du conteneur.
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - DB_PATH=/app/data/pea.db

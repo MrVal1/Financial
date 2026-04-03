@@ -29,6 +29,10 @@ RUN adduser --system --uid 1001 nextjs
 # Create a data directory for the SQLite database
 RUN mkdir -p /app/data && chown nextjs:nodejs /app/data
 
+# Copie de la base de données initiale poussée sur Git vers le volume
+# On la récupère depuis le contexte (builder)
+COPY --from=builder --chown=nextjs:nodejs /app/pea.db /app/data/pea.db
+
 COPY --from=builder /app/public ./public
 
 # Automatically leverage output traces to reduce image size

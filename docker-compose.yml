@@ -6,7 +6,7 @@ services:
     container_name: suivi-pea
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "3006:3000"
     volumes:
       # Montage de la base de données SQLite : 
       # On map le dossier ./data de l'hote (qui va contenir pea.db)
